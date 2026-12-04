@@ -35,6 +35,11 @@
         "Description": "When a combatant with <strong>Aura of Courage</strong> ends their turn, all allies within their aura reduce their frightened condition by 1."
       }
     },
+     "Befuddle": {
+      "Trigger": {
+        "Description": "When roller saves against Befuddle, applies appropriate levels of Clumsy, Stupefied & Confused"
+      }
+    },
     "BlindingAura": {
       "Trigger": {
         "Description": "<p>When a combatant starts their turn within a Shining Child's <strong>Blinding Aura</strong>, send that ability to chat. When a roller fails their saving throw against Blinding Aura, add the blinded condition according to their degree of success. On a critical success, the roller does not trigger further Blinding Aura triggers.</p>"
@@ -524,6 +529,11 @@
         "Note": "<p>At the start of each of your turns, if the target is below maximum Hit Points, it regains 2 Hit Points per spell rank of <em>spirit link</em> (or the difference between its current and maximum Hit Points, if that's lower). You lose as many Hit Points as the target regained.</p>"
       }
     },
+    "StandMessage": {
+      "Trigger": {
+        "Description": "When the prone condition is removed from the creatuere either sends the Stand or Kip Up action to chat depending on whether or not they have that feat"
+      }
+    },
     "StaggeringFire": {
       "Trigger": {
         "Description": "When the origin of an attack is using <strong>Staggering Fire</strong>, and their attack hits or critically using a weapon in the bow group, the target receives the appropriate speed penalty."
@@ -651,9 +661,9 @@
       }
     },
     "WaveOfDespair": {
-        "Trigger": {
-            "Description": "<p>When a roller saves against the <strong>Wave of Despair</strong> spell, apply a tracking effect depending on their degree of success. On a critical failure, instead apply the slowed condition for 1 minute. At the start of an affected combatant's turn, they attempt a Will save; on a failure, they become slowed 1 for that turn.</p>"
-        }
+      "Trigger": {
+        "Description": "<p>When a roller saves against the <strong>Wave of Despair</strong> spell, apply a tracking effect depending on their degree of success. On a critical failure, instead apply the slowed condition for 1 minute. At the start of an affected combatant's turn, they attempt a Will save; on a failure, they become slowed 1 for that turn.</p>"
+      }
     },
     "WhispersOfTheVoid": {
       "Trigger": {

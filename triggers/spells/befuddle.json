@@ -1,0 +1,476 @@
+{
+  "description": "<p>@Localize[TRIGGERTROVE.Befuddle.Trigger.Description]</p>",
+  "folder": "Spells",
+  "id": "8N8S2zxx4jickwrR",
+  "name": "Befuddle",
+  "nodes": [
+    {
+      "id": "5Zk6OuqPQTUZjuIW",
+      "inputs": {
+        "for": {
+          "value": "saving-throw"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "oCCIxa44C7FVmthz:ins:in"
+        }
+      },
+      "position": {
+        "x": -111.11111111111143,
+        "y": 285.9999999999999
+      },
+      "state": "check",
+      "type": "check-roll-event"
+    },
+    {
+      "id": "oCCIxa44C7FVmthz",
+      "inputs": {
+        "options": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:options"
+        },
+        "predicate": {
+          "value": "[\n  \"item:type:spell\",\n  \"item:slug:befuddle\"\n]"
+        }
+      },
+      "outs": {
+        "true": {
+          "connection": "fHbMRB5E4IrP5ogx:ins:in"
+        }
+      },
+      "position": {
+        "x": 144.8888888888887,
+        "y": 342.9999999999999
+      },
+      "type": "match-predicate"
+    },
+    {
+      "id": "U80Tabm7jNohQrX1",
+      "inputs": {
+        "input": {
+          "connection": "LrRabhMPUpozsnvQ:outputs:entry"
+        }
+      },
+      "outs": {
+        "failure": {
+          "connection": "KORZHnU3XcgPnorB:ins:in"
+        },
+        "success": {
+          "connection": "iDXm6iWbOAsSo2oM:ins:in"
+        },
+        "criticalFailure": {
+          "connection": "URyvtCQZhNtUugvx:ins:in"
+        }
+      },
+      "position": {
+        "x": 857.9230769230769,
+        "y": 380.5
+      },
+      "type": "split-outcome"
+    },
+    {
+      "id": "LrRabhMPUpozsnvQ",
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:outcome"
+        }
+      },
+      "position": {
+        "x": 704,
+        "y": 462.75
+      },
+      "type": "__variable_getter__"
+    },
+    {
+      "id": "udFZPz0XLFE7fU0t",
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:item"
+        }
+      },
+      "position": {
+        "x": 2318.3214285714284,
+        "y": 551.5039682539682
+      },
+      "type": "__variable_getter__"
+    },
+    {
+      "id": "VX3YqBBrLOTbErEb",
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:roller"
+        }
+      },
+      "position": {
+        "x": 2332.416666666667,
+        "y": 335.2341269841268
+      },
+      "type": "__variable_getter__"
+    },
+    {
+      "type": "resolve-formula",
+      "position": {
+        "x": 1102.0310800310795,
+        "y": 428.804817404817
+      },
+      "id": "KORZHnU3XcgPnorB",
+      "inputs": {
+        "formula": {
+          "value": "2"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "BxLXHlSpWt4BXfHO:ins:in"
+        }
+      }
+    },
+    {
+      "type": "resolve-formula",
+      "position": {
+        "x": 1103.8492618492612,
+        "y": 523.3502719502715
+      },
+      "id": "iDXm6iWbOAsSo2oM",
+      "inputs": {
+        "formula": {
+          "value": "1"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "BxLXHlSpWt4BXfHO:ins:in"
+        }
+      }
+    },
+    {
+      "type": "resolve-formula",
+      "position": {
+        "x": 1103.8492618492614,
+        "y": 328.804817404817
+      },
+      "id": "URyvtCQZhNtUugvx",
+      "inputs": {
+        "formula": {
+          "value": "3"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "lHCzghu4KECqKOIp:ins:in"
+        }
+      }
+    },
+    {
+      "type": "resolve-formula",
+      "custom": {
+        "inputs": {
+          "zSrJYSVCHCWc2vVD": {
+            "id": "zSrJYSVCHCWc2vVD",
+            "input": "a",
+            "label": "a",
+            "slug": "variable",
+            "type": "number"
+          },
+          "2vNaDkdlPIqogmoI": {
+            "id": "2vNaDkdlPIqogmoI",
+            "input": "b",
+            "label": "b",
+            "slug": "variable",
+            "type": "number"
+          },
+          "uBLfATsSmXMwWhnB": {
+            "id": "uBLfATsSmXMwWhnB",
+            "input": "c",
+            "label": "c",
+            "slug": "variable",
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": 1688.8553668553657,
+        "y": 328.92469752469736
+      },
+      "id": "BxLXHlSpWt4BXfHO",
+      "inputs": {
+        "zSrJYSVCHCWc2vVD": {
+          "connection": "URyvtCQZhNtUugvx:outputs:value"
+        },
+        "2vNaDkdlPIqogmoI": {
+          "connection": "KORZHnU3XcgPnorB:outputs:value"
+        },
+        "uBLfATsSmXMwWhnB": {
+          "connection": "iDXm6iWbOAsSo2oM:outputs:value"
+        },
+        "formula": {
+          "value": "@a + @b + @c"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "SACXEaWCcFLO6Evv:ins:in"
+        }
+      }
+    },
+    {
+      "type": "create-effect",
+      "custom": {
+        "inputs": {
+          "jfmBZn1RpdmwGR5S": {
+            "id": "jfmBZn1RpdmwGR5S",
+            "label": "Clumsy",
+            "slug": "rule",
+            "type": "text"
+          },
+          "CvgIM2QRACv20svV": {
+            "id": "CvgIM2QRACv20svV",
+            "label": "Stupefied",
+            "slug": "rule",
+            "type": "text"
+          },
+          "ta9B0d3mRDHhU9Xe": {
+            "id": "ta9B0d3mRDHhU9Xe",
+            "label": "Confused",
+            "slug": "rule",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 2435.2598512598506,
+        "y": 266.12642912642883
+      },
+      "id": "HsV77Nw4zhzY5dT7",
+      "inputs": {
+        "target": {
+          "connection": "VX3YqBBrLOTbErEb:outputs:entry"
+        },
+        "origin": {
+          "connection": "udFZPz0XLFE7fU0t:outputs:entry"
+        },
+        "pf2eImg": {
+          "value": "systems/pf2e/icons/spells/befuddle.webp"
+        },
+        "sf2eImg": {
+          "value": "systems/sf2e/icons/spells/befuddle.webp"
+        },
+        "name": {
+          "value": "Spell Effect: Befuddle"
+        },
+        "slug": {
+          "value": "trigger-trove-befuddle"
+        },
+        "level": {
+          "connection": "NTCaX6EIAQgE2mQS:outputs:entry"
+        },
+        "jfmBZn1RpdmwGR5S": {
+          "connection": "SACXEaWCcFLO6Evv:outputs:result"
+        },
+        "CvgIM2QRACv20svV": {
+          "connection": "OGGMh5WwLLVyqbBD:outputs:result"
+        },
+        "ta9B0d3mRDHhU9Xe": {
+          "connection": "lHCzghu4KECqKOIp:outputs:result"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "custom": {
+        "inputs": {
+          "yFXjU9uIwNPM74ZL": {
+            "id": "yFXjU9uIwNPM74ZL",
+            "input": "badge",
+            "label": "badge",
+            "slug": "variable",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 2007.2757242757236,
+        "y": 326.33277833277805
+      },
+      "id": "SACXEaWCcFLO6Evv",
+      "inputs": {
+        "yFXjU9uIwNPM74ZL": {
+          "connection": "BxLXHlSpWt4BXfHO:outputs:value"
+        },
+        "plain": {
+          "value": "{   \"alterations\": [     {       \"mode\": \"override\",       \"property\": \"badge-value\",       \"value\": @badge     }   ],   \"key\": \"GrantItem\",   \"onDeleteActions\": {     \"grantee\": \"restrict\"   },   \"uuid\": \"Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm\" }"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "OGGMh5WwLLVyqbBD:ins:in"
+        }
+      }
+    },
+    {
+      "type": "extract-item",
+      "custom": {
+        "outputs": {
+          "AysZbkTqgkGp5hFI": {
+            "id": "AysZbkTqgkGp5hFI",
+            "input": "rank",
+            "label": "Rank",
+            "slug": "path",
+            "isArray": false,
+            "type": "number"
+          }
+        }
+      },
+      "inputs": {
+        "input": {
+          "connection": "RNuNwiu9vsBf9PTF:outputs:entry"
+        }
+      },
+      "position": {
+        "x": 362.8550893550887,
+        "y": 343.14150849150826
+      },
+      "id": "fHbMRB5E4IrP5ogx",
+      "outs": {
+        "out": {
+          "connection": "VjusnKZnx1qfDlfM:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:item"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 244.96620046620006,
+        "y": 455.74150849150817
+      },
+      "id": "RNuNwiu9vsBf9PTF"
+    },
+    {
+      "type": "resolve-formula",
+      "custom": {
+        "inputs": {
+          "sbj6gwh3PyOmjUkt": {
+            "id": "sbj6gwh3PyOmjUkt",
+            "input": "rank",
+            "label": "rank",
+            "slug": "variable",
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": 577.743978243978,
+        "y": 343.21373071373046
+      },
+      "id": "VjusnKZnx1qfDlfM",
+      "inputs": {
+        "formula": {
+          "value": "@rank * 2"
+        },
+        "sbj6gwh3PyOmjUkt": {
+          "connection": "fHbMRB5E4IrP5ogx:outputs:AysZbkTqgkGp5hFI"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "U80Tabm7jNohQrX1:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "VjusnKZnx1qfDlfM:outputs:value"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 2324.0931845931846,
+        "y": 430.51531801531786
+      },
+      "id": "NTCaX6EIAQgE2mQS"
+    },
+    {
+      "type": "format-text",
+      "custom": {
+        "inputs": {
+          "yFXjU9uIwNPM74ZL": {
+            "id": "yFXjU9uIwNPM74ZL",
+            "input": "badge",
+            "label": "badge",
+            "slug": "variable",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 2005.529692529692,
+        "y": 441.72960372960347
+      },
+      "id": "OGGMh5WwLLVyqbBD",
+      "inputs": {
+        "yFXjU9uIwNPM74ZL": {
+          "connection": "BxLXHlSpWt4BXfHO:outputs:value"
+        },
+        "plain": {
+          "value": "{   \"alterations\": [     {       \"mode\": \"override\",       \"property\": \"badge-value\",       \"value\": @badge     }   ],   \"key\": \"GrantItem\",   \"onDeleteActions\": {     \"grantee\": \"restrict\"   },   \"uuid\": \"Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg\" }"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "HsV77Nw4zhzY5dT7:ins:in"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "position": {
+        "x": 1376.9582639582632,
+        "y": 328.7137307137303
+      },
+      "id": "lHCzghu4KECqKOIp",
+      "inputs": {
+        "plain": {
+          "value": "{   \"key\": \"GrantItem\",   \"onDeleteActions\": {     \"grantee\": \"restrict\"   },   \"uuid\": \"Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ\" }"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "BxLXHlSpWt4BXfHO:ins:in"
+        }
+      }
+    }
+  ],
+  "priority": 0,
+  "tags": [
+    "pf2e",
+    "sf2e"
+  ],
+  "variables": {
+    "5Zk6OuqPQTUZjuIW:outputs:item": {
+      "isArray": false,
+      "label": "Spell",
+      "type": "item"
+    },
+    "5Zk6OuqPQTUZjuIW:outputs:outcome": {
+      "isArray": false,
+      "label": "Outcome",
+      "type": "outcome"
+    },
+    "5Zk6OuqPQTUZjuIW:outputs:roller": {
+      "isArray": false,
+      "label": "Roller",
+      "type": "target"
+    },
+    "VjusnKZnx1qfDlfM:outputs:value": {
+      "isArray": false,
+      "label": "Level",
+      "type": "number"
+    }
+  }
+}

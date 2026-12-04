@@ -1,5 +1,16 @@
 ## Unreleased
 
+## 2.5.1
+
+- **Triggers**
+  - **New**
+    - (Chasarooni) `Stand & Kip Up Message` Adds a message to chat whenever a character stands or kips up depending on whether they have the kip up feat
+    - (Chasarooni) `Befuddle` When roller saves against Befuddle, applies appropriate levels of Clumsy, Stupefied & Confused
+    - (Chasarooni) `Parch` When roller saves against Parch, applies appropriate status penalty to DCs and Checks as well aas Dazzled
+  - **Updated**
+    - (Chasarooni) `Demoralize` - Actually check if the enemy is mindless or immune to fear before applying the effect
+    - (Dantar) `Shield of Spirits` - Roll damage against enemy properly
+
 ## 2.4.1
 
 - Includes triggers accidentally excluded from last release

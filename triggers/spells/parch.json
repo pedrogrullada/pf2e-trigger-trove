@@ -1,0 +1,510 @@
+{
+  "description": "<p>@Localize[TRIGGERTROVE.Parch.Trigger.Description]</p>",
+  "folder": "Spells",
+  "id": "1ZE4LPBv2B1QgBbh",
+  "name": "Parch",
+  "nodes": [
+    {
+      "id": "5Zk6OuqPQTUZjuIW",
+      "inputs": {
+        "for": {
+          "value": "saving-throw"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "oCCIxa44C7FVmthz:ins:in"
+        }
+      },
+      "position": {
+        "x": -264.2222222222226,
+        "y": 305.3333333333332
+      },
+      "state": "check",
+      "type": "check-roll-event"
+    },
+    {
+      "id": "oCCIxa44C7FVmthz",
+      "inputs": {
+        "options": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:options"
+        },
+        "predicate": {
+          "value": "[\n  \"item:type:spell\",\n  \"item:slug:parch\"\n]"
+        }
+      },
+      "outs": {
+        "true": {
+          "connection": "XCNWBxaJzS10GDG2:ins:in"
+        }
+      },
+      "position": {
+        "x": -8.222222222222513,
+        "y": 362.3333333333332
+      },
+      "type": "match-predicate"
+    },
+    {
+      "id": "U80Tabm7jNohQrX1",
+      "inputs": {
+        "input": {
+          "connection": "LrRabhMPUpozsnvQ:outputs:entry"
+        }
+      },
+      "outs": {
+        "criticalFailure": {
+          "connection": "G3qOGJ69DDa8okRi:ins:in"
+        },
+        "failure": {
+          "connection": "gs1whwntKbPzJJgH:ins:in"
+        },
+        "success": {
+          "connection": "RkZUJG6fvAADGGI7:ins:in"
+        }
+      },
+      "position": {
+        "x": 857.9230769230769,
+        "y": 380.5
+      },
+      "type": "split-outcome"
+    },
+    {
+      "id": "LrRabhMPUpozsnvQ",
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:outcome"
+        }
+      },
+      "position": {
+        "x": 704,
+        "y": 462.75
+      },
+      "type": "__variable_getter__"
+    },
+    {
+      "id": "udFZPz0XLFE7fU0t",
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:item"
+        }
+      },
+      "position": {
+        "x": 2980.6785714285716,
+        "y": 487.50396825396825
+      },
+      "type": "__variable_getter__"
+    },
+    {
+      "id": "VX3YqBBrLOTbErEb",
+      "inputs": {
+        "entry": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:roller"
+        }
+      },
+      "position": {
+        "x": 2994.77380952381,
+        "y": 271.2341269841269
+      },
+      "type": "__variable_getter__"
+    },
+    {
+      "type": "resolve-formula",
+      "position": {
+        "x": 1467.1959151959143,
+        "y": 415.727894327894
+      },
+      "id": "KORZHnU3XcgPnorB",
+      "inputs": {
+        "formula": {
+          "value": "-1"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "BxLXHlSpWt4BXfHO:ins:in"
+        }
+      }
+    },
+    {
+      "type": "resolve-formula",
+      "position": {
+        "x": 1459.783327783327,
+        "y": 281.11250971250934
+      },
+      "id": "URyvtCQZhNtUugvx",
+      "inputs": {
+        "formula": {
+          "value": "-2"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "lHCzghu4KECqKOIp:ins:in"
+        }
+      }
+    },
+    {
+      "type": "resolve-formula",
+      "custom": {
+        "inputs": {
+          "zSrJYSVCHCWc2vVD": {
+            "id": "zSrJYSVCHCWc2vVD",
+            "input": "a",
+            "label": "a",
+            "slug": "variable",
+            "type": "number"
+          },
+          "2vNaDkdlPIqogmoI": {
+            "id": "2vNaDkdlPIqogmoI",
+            "input": "b",
+            "label": "b",
+            "slug": "variable",
+            "type": "number"
+          },
+          "uBLfATsSmXMwWhnB": {
+            "id": "uBLfATsSmXMwWhnB",
+            "input": "c",
+            "label": "c",
+            "slug": "variable",
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": 2070.9432789432776,
+        "y": 304.3093129093128
+      },
+      "id": "BxLXHlSpWt4BXfHO",
+      "inputs": {
+        "zSrJYSVCHCWc2vVD": {
+          "connection": "URyvtCQZhNtUugvx:outputs:value"
+        },
+        "2vNaDkdlPIqogmoI": {
+          "connection": "KORZHnU3XcgPnorB:outputs:value"
+        },
+        "formula": {
+          "value": "@a + @b + @c"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "zXXjSVFDcTQo5bZb:ins:in"
+        }
+      }
+    },
+    {
+      "type": "create-effect",
+      "custom": {
+        "inputs": {
+          "jfmBZn1RpdmwGR5S": {
+            "id": "jfmBZn1RpdmwGR5S",
+            "label": "Penalty to Checks & DCs",
+            "slug": "rule",
+            "type": "text"
+          },
+          "CvgIM2QRACv20svV": {
+            "id": "CvgIM2QRACv20svV",
+            "label": "Dazzled",
+            "slug": "rule",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 3097.6169941169937,
+        "y": 202.1264291264289
+      },
+      "id": "HsV77Nw4zhzY5dT7",
+      "inputs": {
+        "target": {
+          "connection": "VX3YqBBrLOTbErEb:outputs:entry"
+        },
+        "origin": {
+          "connection": "udFZPz0XLFE7fU0t:outputs:entry"
+        },
+        "pf2eImg": {
+          "value": "icons/environment/wilderness/cave-entrance-rocky.webp"
+        },
+        "sf2eImg": {
+          "value": "icons/environment/wilderness/cave-entrance-rocky.webp"
+        },
+        "name": {
+          "value": "Spell Effect: Parch"
+        },
+        "slug": {
+          "value": "trigger-trove-parch"
+        },
+        "jfmBZn1RpdmwGR5S": {
+          "connection": "OGGMh5WwLLVyqbBD:outputs:result"
+        },
+        "CvgIM2QRACv20svV": {
+          "connection": "lHCzghu4KECqKOIp:outputs:result"
+        },
+        "unit": {
+          "connection": "zXXjSVFDcTQo5bZb:outputs:result"
+        },
+        "level": {
+          "connection": "PyZbGcFIgG7OquqA:outputs:entry"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "custom": {
+        "inputs": {
+          "yFXjU9uIwNPM74ZL": {
+            "id": "yFXjU9uIwNPM74ZL",
+            "input": "badge",
+            "label": "badge",
+            "slug": "variable",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 2682.5535020535012,
+        "y": 346.50738150738124
+      },
+      "id": "OGGMh5WwLLVyqbBD",
+      "inputs": {
+        "yFXjU9uIwNPM74ZL": {
+          "connection": "BxLXHlSpWt4BXfHO:outputs:value"
+        },
+        "plain": {
+          "value": "{   \"key\": \"FlatModifier\",   \"selector\": [     \"all\"   ],   \"value\": @badge,   \"type\": \"status\" }"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "HsV77Nw4zhzY5dT7:ins:in"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "position": {
+        "x": 1739.8154068154058,
+        "y": 281.0214230214226
+      },
+      "id": "lHCzghu4KECqKOIp",
+      "inputs": {
+        "plain": {
+          "value": "{   \"key\": \"GrantItem\",   \"onDeleteActions\": {     \"grantee\": \"restrict\"   },   \"uuid\": \"Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh\" }"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "BxLXHlSpWt4BXfHO:ins:in"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "position": {
+        "x": 1139.150543900544,
+        "y": 284.07793317793283
+      },
+      "id": "G3qOGJ69DDa8okRi",
+      "inputs": {
+        "plain": {
+          "value": "minutes"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "URyvtCQZhNtUugvx:ins:in"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "position": {
+        "x": 1132.2274669774674,
+        "y": 477.1548562548558
+      },
+      "id": "RkZUJG6fvAADGGI7",
+      "inputs": {
+        "plain": {
+          "value": "rounds"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "KORZHnU3XcgPnorB:ins:in"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "position": {
+        "x": 1131.4582362082367,
+        "y": 386.38562548562516
+      },
+      "id": "gs1whwntKbPzJJgH",
+      "inputs": {
+        "plain": {
+          "value": "minutes"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "KORZHnU3XcgPnorB:ins:in"
+        }
+      }
+    },
+    {
+      "type": "format-text",
+      "custom": {
+        "inputs": {
+          "nMN9LcG8RZKyXiGZ": {
+            "id": "nMN9LcG8RZKyXiGZ",
+            "input": "a",
+            "label": "a",
+            "slug": "variable",
+            "type": "text"
+          },
+          "2xwnhC30POazjos9": {
+            "id": "2xwnhC30POazjos9",
+            "input": "b",
+            "label": "b",
+            "slug": "variable",
+            "type": "text"
+          },
+          "S3fvUqOcki6QbOOF": {
+            "id": "S3fvUqOcki6QbOOF",
+            "input": "c",
+            "label": "c",
+            "slug": "variable",
+            "type": "text"
+          }
+        }
+      },
+      "position": {
+        "x": 2351.287296037295,
+        "y": 302.5394716394717
+      },
+      "id": "zXXjSVFDcTQo5bZb",
+      "inputs": {
+        "plain": {
+          "value": "@a@b@c"
+        },
+        "nMN9LcG8RZKyXiGZ": {
+          "connection": "G3qOGJ69DDa8okRi:outputs:result"
+        },
+        "2xwnhC30POazjos9": {
+          "connection": "gs1whwntKbPzJJgH:outputs:result"
+        },
+        "S3fvUqOcki6QbOOF": {
+          "connection": "RkZUJG6fvAADGGI7:outputs:result"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "OGGMh5WwLLVyqbBD:ins:in"
+        }
+      }
+    },
+    {
+      "type": "extract-item",
+      "custom": {
+        "outputs": {
+          "AysZbkTqgkGp5hFI": {
+            "id": "AysZbkTqgkGp5hFI",
+            "input": "rank",
+            "label": "Rank",
+            "slug": "path",
+            "isArray": false,
+            "type": "number"
+          }
+        }
+      },
+      "inputs": {
+        "input": {
+          "connection": "5Zk6OuqPQTUZjuIW:outputs:item"
+        }
+      },
+      "position": {
+        "x": 223,
+        "y": 362
+      },
+      "id": "XCNWBxaJzS10GDG2",
+      "outs": {
+        "out": {
+          "connection": "9X8fnNksotOju2pU:ins:in"
+        }
+      }
+    },
+    {
+      "type": "resolve-formula",
+      "custom": {
+        "inputs": {
+          "sbj6gwh3PyOmjUkt": {
+            "id": "sbj6gwh3PyOmjUkt",
+            "input": "rank",
+            "label": "rank",
+            "slug": "variable",
+            "type": "number"
+          }
+        }
+      },
+      "position": {
+        "x": 437.88888888888926,
+        "y": 362.0722222222222
+      },
+      "id": "9X8fnNksotOju2pU",
+      "inputs": {
+        "formula": {
+          "value": "@rank * 2"
+        },
+        "sbj6gwh3PyOmjUkt": {
+          "connection": "XCNWBxaJzS10GDG2:outputs:AysZbkTqgkGp5hFI"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "U80Tabm7jNohQrX1:ins:in"
+        }
+      }
+    },
+    {
+      "inputs": {
+        "entry": {
+          "connection": "9X8fnNksotOju2pU:outputs:value"
+        }
+      },
+      "type": "__variable_getter__",
+      "position": {
+        "x": 2987,
+        "y": 366.75
+      },
+      "id": "PyZbGcFIgG7OquqA"
+    }
+  ],
+  "priority": 0,
+  "tags": [
+    "pf2e",
+    "sf2e"
+  ],
+  "variables": {
+    "5Zk6OuqPQTUZjuIW:outputs:item": {
+      "isArray": false,
+      "label": "Spell",
+      "type": "item"
+    },
+    "5Zk6OuqPQTUZjuIW:outputs:outcome": {
+      "isArray": false,
+      "label": "Outcome",
+      "type": "outcome"
+    },
+    "5Zk6OuqPQTUZjuIW:outputs:roller": {
+      "isArray": false,
+      "label": "Roller",
+      "type": "target"
+    },
+    "9X8fnNksotOju2pU:outputs:value": {
+      "isArray": false,
+      "label": "Level",
+      "type": "number"
+    }
+  }
+}

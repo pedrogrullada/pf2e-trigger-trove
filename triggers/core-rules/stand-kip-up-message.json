@@ -1,0 +1,160 @@
+{
+  "name": "Stand & Kip Up Message",
+  "folder": "Core Rules",
+  "priority": 0,
+  "id": "M3lbb562B8eS9k9N",
+  "nodes": [
+    {
+      "type": "delete-item-event",
+      "position": {
+        "x": 525,
+        "y": 243
+      },
+      "id": "HHJK7XrKAkSXKvu9",
+      "inputs": {
+        "type": {
+          "value": "condition"
+        }
+      },
+      "outs": {
+        "out": {
+          "connection": "4PwHD5XFS6YLQhun:ins:in"
+        }
+      }
+    },
+    {
+      "type": "extract-item",
+      "custom": {
+        "outputs": {
+          "IgQHfnrcSDRa5jHh": {
+            "id": "IgQHfnrcSDRa5jHh",
+            "input": "slug",
+            "label": "Slug",
+            "slug": "path",
+            "isArray": false,
+            "type": "text"
+          }
+        }
+      },
+      "inputs": {
+        "input": {
+          "connection": "HHJK7XrKAkSXKvu9:outputs:item"
+        }
+      },
+      "position": {
+        "x": 762,
+        "y": 259.15
+      },
+      "id": "4PwHD5XFS6YLQhun",
+      "outs": {
+        "out": {
+          "connection": "RmBe3mSUYhb81GzO:ins:in"
+        }
+      }
+    },
+    {
+      "type": "texts-match",
+      "inputs": {
+        "a": {
+          "connection": "4PwHD5XFS6YLQhun:outputs:IgQHfnrcSDRa5jHh"
+        },
+        "b": {
+          "value": "prone"
+        }
+      },
+      "position": {
+        "x": 982,
+        "y": 259.25
+      },
+      "id": "RmBe3mSUYhb81GzO",
+      "outs": {
+        "true": {
+          "connection": "mLFHc3eTPbMreiQh:ins:in"
+        }
+      }
+    },
+    {
+      "type": "item-value",
+      "position": {
+        "x": 1258.6666666666665,
+        "y": 386
+      },
+      "id": "SqeMTjrSNi02xcqe",
+      "inputs": {
+        "pf2e": {
+          "value": "Compendium.pf2e.actionspf2e.Item.OdIUybJ3ddfL7wzj"
+        }
+      }
+    },
+    {
+      "type": "item-value",
+      "position": {
+        "x": 1260.111111111111,
+        "y": 142.22222222222223
+      },
+      "id": "sGy2NW72e9WdZALQ",
+      "inputs": {
+        "pf2e": {
+          "value": "Compendium.pf2e.feats-srd.Item.gBSPbQRXdagZTUwY"
+        }
+      }
+    },
+    {
+      "type": "has-option",
+      "state": "split",
+      "inputs": {
+        "target": {
+          "connection": "HHJK7XrKAkSXKvu9:outputs:parent"
+        },
+        "option": {
+          "value": "feat:kip-up"
+        }
+      },
+      "position": {
+        "x": 1269,
+        "y": 251.14999999999998
+      },
+      "id": "mLFHc3eTPbMreiQh",
+      "outs": {
+        "true": {
+          "connection": "PK8vLqf3G0BZRJtq:ins:in"
+        },
+        "false": {
+          "connection": "08WuTm1qgHkXLoEn:ins:in"
+        }
+      }
+    },
+    {
+      "type": "send-chat",
+      "inputs": {
+        "item": {
+          "connection": "sGy2NW72e9WdZALQ:outputs:item"
+        },
+        "parent": {
+          "connection": "HHJK7XrKAkSXKvu9:outputs:parent"
+        }
+      },
+      "position": {
+        "x": 1553,
+        "y": 100.80555555555554
+      },
+      "id": "PK8vLqf3G0BZRJtq"
+    },
+    {
+      "type": "send-chat",
+      "inputs": {
+        "parent": {
+          "connection": "HHJK7XrKAkSXKvu9:outputs:parent"
+        },
+        "item": {
+          "connection": "SqeMTjrSNi02xcqe:outputs:item"
+        }
+      },
+      "position": {
+        "x": 1557.111111111111,
+        "y": 347.13888888888874
+      },
+      "id": "08WuTm1qgHkXLoEn"
+    }
+  ]
+}
