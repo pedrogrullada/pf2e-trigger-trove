@@ -1,5 +1,9 @@
 ## Unreleased
 
+## 2.6.1
+
+- Fixed missing description for Parch
+
 ## 2.6.0
 
 - **Triggers**

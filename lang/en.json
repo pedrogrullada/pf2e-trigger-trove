@@ -35,7 +35,7 @@
         "Description": "When a combatant with <strong>Aura of Courage</strong> ends their turn, all allies within their aura reduce their frightened condition by 1."
       }
     },
-     "Befuddle": {
+    "Befuddle": {
       "Trigger": {
         "Description": "When roller saves against Befuddle, applies appropriate levels of Clumsy, Stupefied & Confused"
       }
@@ -386,6 +386,11 @@
     "Panache": {
       "Trigger": {
         "Description": "<p>When the roller of a check has the <strong>Panache</strong> class feature and is using a bravado action, add panache to them as appropriate for their degree of success.</p><p>When the origin of an attack uses a finisher, remove panache from them once the attack's damage, if any, is resolved.</p>"
+      }
+    },
+    "Parch": {
+      "Trigger": {
+        "Description": "When roller saves against Parch, applies appropriate status penalty to DCs and Checks as well aas Dazzled"
       }
     },
     "PhaseFamiliar": {
