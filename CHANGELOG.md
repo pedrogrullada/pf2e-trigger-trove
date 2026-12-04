@@ -1,6 +1,6 @@
 ## Unreleased
 
-## 2.5.1
+## 2.6.0
 
 - **Triggers**
   - **New**
