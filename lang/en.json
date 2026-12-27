@@ -10,6 +10,11 @@
         "Description": "<p>If the origin of a successful Strike with an automatic weapon has the <strong>Action Hero</strong> fighting style, the target becomes suppressed until the start of the origin's next turn.</p>"
       }
     },
+    "AgonizingRebuke": {
+      "Trigger": {
+        "Description": "<p>When a combatant succeeds or critically succeeds on a Demoralize check against a target and has the Agonizing Rebuke feat apply an effect called Agonizing Rebuke to the target. When the target starts its turn, roll the appropriate damage based on the Intimidation check of the source, and target the appropriate creature with Toolbelt. Then, when the target loses the frightened condition, remove the Agonizing Rebuke effect.</p>"
+      }
+    },
     "AirAuraJunction": {
       "Trigger": {
         "Description": "<p>When a combatant starts their turn within the kinetic aura of an <strong>air gate</strong> kineticist with its <strong>aura junction</strong>, grant that character the corresponding bonus to their Speeds via effect until the end of their turn.</p><p>This benefit overlaps with the system's effect when inside the aura, but persists once the character leaves the aura until the end of their turn.</p>"

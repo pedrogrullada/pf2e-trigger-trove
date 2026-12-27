@@ -1,0 +1,691 @@
+[
+	{
+		"name": "Agonizing Rebuke",
+		"priority": 0,
+		"id": "4YyFKUZRZlYbCmUU",
+		"nodes": [
+			{
+				"id": "fXRWTca4SUWpTTVe",
+				"inputs": {
+					"pf2e": {
+						"value": "Compendium.pf2e.feats-srd.Item.7hwTeZNq6Jmzmtz4"
+					},
+					"sf2e": {
+						"value": "Compendium.pf2e-anachronism.feats.Item.7hwTeZNq6Jmzmtz4"
+					},
+					"target": {
+						"connection": "4LnT5kZLpRsFRrFd:outputs:entry"
+					}
+				},
+				"position": {
+					"x": 2341.0570111000015,
+					"y": 303.77957326812583
+				},
+				"type": "has-item",
+				"outs": {
+					"true": {
+						"connection": "J3HJhHiQdjkLpvzf:ins:in"
+					}
+				}
+			},
+			{
+				"id": "opZxSbas4dLyOlip",
+				"inputs": {
+					"list": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:options"
+					},
+					"entry": {
+						"value": "action:demoralize"
+					}
+				},
+				"outs": {
+					"true": {
+						"connection": "nIm03Q0ZZDrfdKX5:ins:in"
+					}
+				},
+				"position": {
+					"x": 374.8222880766315,
+					"y": 258.47380887099905
+				},
+				"type": "list-contains"
+			},
+			{
+				"type": "has-immunity",
+				"state": "split",
+				"inputs": {
+					"type": {
+						"value": "frightened"
+					},
+					"target": {
+						"connection": "5k69KGYR3newg54A:outputs:entry"
+					}
+				},
+				"position": {
+					"x": 796.7983506564365,
+					"y": 260.07960473971013
+				},
+				"id": "nIm03Q0ZZDrfdKX5",
+				"outs": {
+					"false": {
+						"connection": "sxUn88Gr3YNyt2Ta:ins:in"
+					}
+				}
+			},
+			{
+				"type": "extract-actor",
+				"custom": {
+					"outputs": {
+						"MEpCho7lCYhnMkks": {
+							"id": "MEpCho7lCYhnMkks",
+							"input": "system.traits.value",
+							"label": "Traits",
+							"slug": "path",
+							"isArray": true,
+							"type": "text"
+						}
+					}
+				},
+				"position": {
+					"x": 1238.4174462918181,
+					"y": 295.75419294173383
+				},
+				"id": "sxUn88Gr3YNyt2Ta",
+				"inputs": {
+					"input": {
+						"connection": "gxq0qvuIcEJuAAk4:outputs:entry"
+					}
+				},
+				"outs": {
+					"out": {
+						"connection": "ryBxQ4YRTR9pZWcv:ins:in"
+					}
+				}
+			},
+			{
+				"type": "list-contains",
+				"state": "split",
+				"inputs": {
+					"list": {
+						"connection": "sxUn88Gr3YNyt2Ta:outputs:MEpCho7lCYhnMkks"
+					},
+					"entry": {
+						"value": "mindless"
+					}
+				},
+				"position": {
+					"x": 1494.850164758537,
+					"y": 277.6994113639666
+				},
+				"id": "ryBxQ4YRTR9pZWcv",
+				"outs": {
+					"false": {
+						"connection": "vphibWLj35FNKs2V:ins:in"
+					}
+				}
+			},
+			{
+				"type": "check-roll-event",
+				"position": {
+					"x": 39.064469579274146,
+					"y": 256.8019952740206
+				},
+				"id": "ThvjIy4tCBRTp4gF",
+				"inputs": {
+					"for": {
+						"value": "skill-check"
+					}
+				},
+				"outs": {
+					"out": {
+						"connection": "opZxSbas4dLyOlip:ins:in"
+					}
+				},
+				"state": "check"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:outcome"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 1753.7700353489759,
+					"y": 367.5696755565091
+				},
+				"id": "vLTBcxh137MbXWs7"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:target"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 2635.990555578253,
+					"y": 375.59554602034643
+				},
+				"id": "5hZ2GQOvvKM9xA3x"
+			},
+			{
+				"type": "turn-start-event",
+				"position": {
+					"x": 54.730856084336665,
+					"y": 706.5617561452534
+				},
+				"id": "iYqeCKBQP1qkS5ji",
+				"outs": {
+					"out": {
+						"connection": "AkqIf3AUyoVCRVPT:ins:in"
+					}
+				}
+			},
+			{
+				"type": "has-condition",
+				"position": {
+					"x": 967.078296786595,
+					"y": 715.1438695984984
+				},
+				"id": "jfpArITjeZnxB8zV",
+				"inputs": {
+					"condition": {
+						"value": "frightened"
+					},
+					"target": {
+						"connection": "lXrTOX3AxfC8s4Kj:outputs:entry"
+					}
+				},
+				"outs": {
+					"true": {
+						"connection": "TIlT3ffzxn5WpNZT:ins:in"
+					}
+				}
+			},
+			{
+				"type": "roll-damage",
+				"position": {
+					"x": 2453.610657747804,
+					"y": 795.5036816910729
+				},
+				"id": "uZaS5MK7jsY3dNVG",
+				"inputs": {
+					"formula": {
+						"connection": "MpyWQE4rG9zcVsHL:outputs:result"
+					},
+					"origin": {
+						"connection": "TIlT3ffzxn5WpNZT:outputs:vaYJk4kkCRxvi9ti"
+					},
+					"targets": {
+						"connection": "IJJ1ebbNADwtzBJu:outputs:entry"
+					}
+				}
+			},
+			{
+				"type": "has-item-slug",
+				"position": {
+					"x": 477.709042477449,
+					"y": 710.7429344716012
+				},
+				"id": "AkqIf3AUyoVCRVPT",
+				"inputs": {
+					"slug": {
+						"value": "agonizing-rebuke-trigger"
+					},
+					"target": {
+						"connection": "fbUyx5tk0gR6YpFq:outputs:entry"
+					}
+				},
+				"outs": {
+					"true": {
+						"connection": "jfpArITjeZnxB8zV:ins:in"
+					}
+				}
+			},
+			{
+				"type": "delete-item",
+				"position": {
+					"x": 1883.6012869798708,
+					"y": 1172.0962356785167
+				},
+				"id": "jrBR5bWZFByc69gX",
+				"inputs": {
+					"item": {
+						"connection": "o9IzNbkp42vwsesp:outputs:item"
+					}
+				}
+			},
+			{
+				"type": "has-item-slug",
+				"position": {
+					"x": 1588.0999002571034,
+					"y": 1174.550544564489
+				},
+				"id": "o9IzNbkp42vwsesp",
+				"inputs": {
+					"slug": {
+						"value": "agonizing-rebuke-trigger"
+					},
+					"target": {
+						"connection": "ZWCZIQ5vTEYqz6MR:outputs:entry"
+					}
+				},
+				"outs": {
+					"true": {
+						"connection": "jrBR5bWZFByc69gX:ins:in"
+					}
+				}
+			},
+			{
+				"type": "delete-item-event",
+				"position": {
+					"x": 75.93035654903838,
+					"y": 1151.5812795520228
+				},
+				"id": "JtfLAxKwGUSwHYFH",
+				"outs": {
+					"out": {
+						"connection": "80YWfM7DZYW1Ngug:ins:in"
+					}
+				}
+			},
+			{
+				"type": "extract-item",
+				"custom": {
+					"outputs": {
+						"TYbJ9RWcCP9yYemf": {
+							"id": "TYbJ9RWcCP9yYemf",
+							"input": "system.slug",
+							"label": "Condition",
+							"slug": "path",
+							"isArray": false,
+							"type": "text"
+						}
+					}
+				},
+				"inputs": {
+					"input": {
+						"connection": "JtfLAxKwGUSwHYFH:outputs:item"
+					}
+				},
+				"position": {
+					"x": 399.8471058074131,
+					"y": 1168.0639000969668
+				},
+				"id": "80YWfM7DZYW1Ngug",
+				"outs": {
+					"out": {
+						"connection": "c3gKUjRsuya1wE57:ins:in"
+					}
+				}
+			},
+			{
+				"type": "texts-match",
+				"inputs": {
+					"a": {
+						"connection": "80YWfM7DZYW1Ngug:outputs:TYbJ9RWcCP9yYemf"
+					},
+					"b": {
+						"value": "frightened"
+					}
+				},
+				"position": {
+					"x": 659.9185341791439,
+					"y": 1167.6019613607737
+				},
+				"id": "c3gKUjRsuya1wE57",
+				"outs": {
+					"true": {
+						"connection": "hy2hWbhvVA1qntIL:ins:in"
+					}
+				}
+			},
+			{
+				"type": "extract-item",
+				"custom": {
+					"outputs": {
+						"vaYJk4kkCRxvi9ti": {
+							"id": "vaYJk4kkCRxvi9ti",
+							"input": "origin",
+							"label": "Roller",
+							"slug": "path",
+							"isArray": false,
+							"type": "target"
+						}
+					}
+				},
+				"inputs": {
+					"input": {
+						"connection": "AkqIf3AUyoVCRVPT:outputs:item"
+					}
+				},
+				"position": {
+					"x": 1206.995819751706,
+					"y": 867.830090562998
+				},
+				"id": "TIlT3ffzxn5WpNZT",
+				"outs": {
+					"out": {
+						"connection": "Wozjth785dFlCUQk:ins:in"
+					}
+				}
+			},
+			{
+				"type": "extract-actor",
+				"custom": {
+					"outputs": {
+						"MiR2L5JcNDnrtpOY": {
+							"id": "MiR2L5JcNDnrtpOY",
+							"input": "system.skills.intimidation.rank",
+							"label": "rank",
+							"slug": "path",
+							"isArray": false,
+							"type": "number"
+						}
+					}
+				},
+				"inputs": {
+					"input": {
+						"connection": "TIlT3ffzxn5WpNZT:outputs:vaYJk4kkCRxvi9ti"
+					}
+				},
+				"position": {
+					"x": 1465.1987017965223,
+					"y": 741.9332396069482
+				},
+				"id": "Wozjth785dFlCUQk",
+				"outs": {
+					"out": {
+						"connection": "D6eFLf19wBaMG5nK:ins:in"
+					}
+				}
+			},
+			{
+				"type": "resolve-formula",
+				"position": {
+					"x": 1728.89940793685,
+					"y": 744.6791782154511
+				},
+				"id": "D6eFLf19wBaMG5nK",
+				"inputs": {
+					"formula": {
+						"value": "max(1, @rank - 1)"
+					},
+					"nou66qGSaaru5nco": {
+						"connection": "Wozjth785dFlCUQk:outputs:MiR2L5JcNDnrtpOY"
+					}
+				},
+				"outs": {
+					"out": {
+						"connection": "MpyWQE4rG9zcVsHL:ins:in"
+					}
+				},
+				"custom": {
+					"inputs": {
+						"nou66qGSaaru5nco": {
+							"id": "nou66qGSaaru5nco",
+							"input": "rank",
+							"label": "rank",
+							"slug": "variable",
+							"type": "number"
+						}
+					}
+				}
+			},
+			{
+				"type": "format-text",
+				"custom": {
+					"inputs": {
+						"PAATzIOcEO2OtKd0": {
+							"id": "PAATzIOcEO2OtKd0",
+							"input": "rank",
+							"label": "rank",
+							"slug": "variable",
+							"type": "text"
+						}
+					}
+				},
+				"position": {
+					"x": 2075.381894150478,
+					"y": 743.7498983206737
+				},
+				"id": "MpyWQE4rG9zcVsHL",
+				"inputs": {
+					"PAATzIOcEO2OtKd0": {
+						"connection": "D6eFLf19wBaMG5nK:outputs:value"
+					},
+					"plain": {
+						"value": "@rankd4[mental]"
+					}
+				},
+				"outs": {
+					"out": {
+						"connection": "uZaS5MK7jsY3dNVG:ins:in"
+					}
+				}
+			},
+			{
+				"type": "has-condition",
+				"position": {
+					"x": 1161.1996247026157,
+					"y": 1151.9774536006166
+				},
+				"id": "hy2hWbhvVA1qntIL",
+				"inputs": {
+					"condition": {
+						"value": "frightened"
+					},
+					"target": {
+						"connection": "PywMJbCiFYL7ZJZY:outputs:entry"
+					}
+				},
+				"outs": {
+					"false": {
+						"connection": "o9IzNbkp42vwsesp:ins:in"
+					}
+				}
+			},
+			{
+				"type": "create-effect",
+				"position": {
+					"x": 2831.079361109467,
+					"y": 310.20014417234347
+				},
+				"id": "J3HJhHiQdjkLpvzf",
+				"inputs": {
+					"target": {
+						"connection": "5hZ2GQOvvKM9xA3x:outputs:entry"
+					},
+					"unit": {
+						"value": "minutes"
+					},
+					"name": {
+						"value": "Agonizing Rebuke"
+					},
+					"pf2eImg": {
+						"value": "systems/pf2e/icons/conditions-2/frightened.webp"
+					},
+					"sf2eImg": {
+						"value": "systems/sf2e/icons/conditions-2/frightened.webp"
+					},
+					"slug": {
+						"value": "agonizing-rebuke-trigger"
+					},
+					"origin": {
+						"connection": "bFQSQpQtq8vdneDC:outputs:entry"
+					}
+				}
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:origin"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 2153.8500474874163,
+					"y": 370.7807009394311
+				},
+				"id": "4LnT5kZLpRsFRrFd"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:origin"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 2634.018679583595,
+					"y": 597.3681080476972
+				},
+				"id": "bFQSQpQtq8vdneDC"
+			},
+			{
+				"type": "compare-outcomes",
+				"position": {
+					"x": 1878.8873607346718,
+					"y": 318.0978212582705
+				},
+				"id": "vphibWLj35FNKs2V",
+				"inputs": {
+					"a": {
+						"connection": "vLTBcxh137MbXWs7:outputs:entry"
+					},
+					"compare": {
+						"value": "gte"
+					}
+				},
+				"outs": {
+					"true": {
+						"connection": "fXRWTca4SUWpTTVe:ins:in"
+					}
+				}
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:target"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 1052.522764831654,
+					"y": 346.51237775428086
+				},
+				"id": "gxq0qvuIcEJuAAk4"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "ThvjIy4tCBRTp4gF:outputs:target"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 611.7081471787092,
+					"y": 327.6976245511695
+				},
+				"id": "5k69KGYR3newg54A"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "iYqeCKBQP1qkS5ji:outputs:combatant"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 2215.1298800476525,
+					"y": 912.5003792039282
+				},
+				"id": "IJJ1ebbNADwtzBJu"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "iYqeCKBQP1qkS5ji:outputs:combatant"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 274.98021357034986,
+					"y": 776.4087394921576
+				},
+				"id": "fbUyx5tk0gR6YpFq"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "iYqeCKBQP1qkS5ji:outputs:combatant"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 760.1322688084078,
+					"y": 782.4582853678866
+				},
+				"id": "lXrTOX3AxfC8s4Kj"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "JtfLAxKwGUSwHYFH:outputs:parent"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 949.8896586899039,
+					"y": 1217.0654690209044
+				},
+				"id": "PywMJbCiFYL7ZJZY"
+			},
+			{
+				"inputs": {
+					"entry": {
+						"connection": "JtfLAxKwGUSwHYFH:outputs:parent"
+					}
+				},
+				"type": "__variable_getter__",
+				"position": {
+					"x": 1372.5087738900206,
+					"y": 1242.3544763629925
+				},
+				"id": "ZWCZIQ5vTEYqz6MR"
+			}
+		],
+		"variables": {
+			"ThvjIy4tCBRTp4gF:outputs:outcome": {
+				"isArray": false,
+				"label": "Skill Check: Outcome",
+				"type": "outcome"
+			},
+			"ThvjIy4tCBRTp4gF:outputs:target": {
+				"isArray": false,
+				"label": "Skill Check: Target",
+				"type": "target"
+			},
+			"ThvjIy4tCBRTp4gF:outputs:origin": {
+				"isArray": false,
+				"label": "Skill Check: Origin",
+				"type": "target"
+			},
+			"iYqeCKBQP1qkS5ji:outputs:combatant": {
+				"isArray": false,
+				"label": "Turn Start: Combatant",
+				"type": "target"
+			},
+			"JtfLAxKwGUSwHYFH:outputs:parent": {
+				"isArray": false,
+				"label": "Item Removed: Parent",
+				"type": "target"
+			}
+		},
+		"folder": "Feats & Features",
+		"description": "<p>@Localize[TRIGGERTROVE.AgonizingRebuke.Trigger.Description]</p>",
+		"tags": [
+			"pf2e"
+		]
+	}
+]
