@@ -344,6 +344,11 @@
         "Description": "<p>If a target takes damage from an enemy origin with <strong>Martial Performance</strong>, and the origin is under the effects of <em>courageous anthem</em>, <em>rallying anthem</em>, or <em>song of strength</em>; extend the duration of these effects by 1 round. Then, add an effect that prevents effects from benefiting more than once.</p><p>For this trigger to work correctly, the composition effect must have been dragged from the triggering character's chat card.</p>"
       }
     },
+    "MindfogAura": {
+      "Trigger": {
+        "Description": "When a combatant begins their turn within a Seugathi's <strong>Mindfog Aura</strong>, send the ability to chat. If a roller succeeds on their saving throw against this ability, add an effect to track their immunity. If they fail, add the confused condition until the start of their next turn."
+      }
+    },
     "MirrorImage": {
       "Item": {
         "ResourceLabel": "Mirror Images"
